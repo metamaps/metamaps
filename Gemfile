@@ -1,14 +1,17 @@
 # frozen_string_literal: true
 
 source 'https://rubygems.org'
-ruby '2.3.0'
+ruby '2.6.10'
 
 gem 'rails', '~> 5.0.0'
+
+# transitive; newer ffi needs ruby 3. remove once we're on ruby 3
+gem 'ffi', '~> 1.15.5'
 
 gem 'active_model_serializers'
 gem 'aws-sdk', '~> 2.7.0'
 gem 'best_in_place'
-gem 'delayed_job'
+gem 'delayed_job', '~> 4.1.5' # 4.2 needs rails 7.2; unpin when we get there
 gem 'delayed_job_active_record'
 gem 'devise'
 gem 'doorkeeper'
