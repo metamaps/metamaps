@@ -1,0 +1,15 @@
+{
+  "name": "metamaps-e2e",
+  "private": true,
+  "description": "Browser tests for Metamaps, run against a local server with video recording",
+  "scripts": {
+    "test": "./run.sh",
+    "report": "playwright show-report"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}
