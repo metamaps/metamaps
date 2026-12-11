@@ -11,28 +11,26 @@ RSpec.describe MapsController, type: :controller do
   end
 
   describe 'POST #create' do
+    # create_map_params reads top-level params (not params[:map]), like the frontend sends them
+    let(:create_attributes) { { name: 'Cool new map', desc: 'about it', permission: 'commons' } }
+
     context 'with valid params' do
       it 'creates a new Map' do
         expect do
-          post :create, format: :json, params: {
-            map: valid_attributes
-          }
+          post :create, format: :json, params: create_attributes
         end.to change(Map, :count).by(1)
       end
 
-      it 'assigns a newly created map as @map' do
-        post :create, format: :json, params: {
-          map: valid_attributes
-        }
-        expect(Map.last).to eq map
+      it 'returns the new map' do
+        post :create, format: :json, params: create_attributes
+        expect(JSON.parse(response.body)['name']).to eq 'Cool new map'
+        expect(Map.last).to have_attributes(name: 'Cool new map', desc: 'about it', permission: 'commons')
       end
     end
 
     context 'with invalid params' do
-      it 'assigns a newly created but unsaved map as @map' do
-        post :create, format: :json, params: {
-          map: invalid_attributes
-        }
+      it 'does not create a map' do
+        post :create, format: :json, params: invalid_attributes
         expect(Map.count).to eq 0
       end
     end
