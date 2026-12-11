@@ -2,7 +2,7 @@
 
 class MapsController < ApplicationController
   before_action :require_user, only: %i[create update destroy events follow unfollow]
-  before_action :set_map, only: %i[show conversation update destroy
+  before_action :set_map, only: %i[show update destroy
                                    contains events export
                                    follow unfollow unfollow_from_email]
   after_action :verify_authorized
@@ -24,23 +24,6 @@ class MapsController < ApplicationController
       format.json { render json: @map }
       format.csv { redirect_to action: :export, format: :csv }
       format.ttl { redirect_to action: :export, format: :ttl }
-    end
-  end
-
-  # GET maps/:id/conversation
-  def conversation
-    respond_to do |format|
-      format.html do
-        UserMap.where(map: @map, user: current_user).map(&:mark_invite_notifications_as_read)
-        @allmappers = @map.contributors
-        @allcollaborators = @map.editors
-        @alltopics = policy_scope(@map.topics)
-        @allsynapses = policy_scope(@map.synapses)
-        @allmappings = policy_scope(@map.mappings)
-        @allmessages = @map.messages.sort_by(&:created_at)
-        @allstars = @map.stars
-        @allrequests = @map.access_requests
-      end
     end
   end
 

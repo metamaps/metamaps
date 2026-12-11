@@ -22,10 +22,6 @@ class MapPolicy < ApplicationPolicy
       record.user == user
   end
 
-  def conversation?
-    show? && is_tester(user)
-  end
-
   def create?
     user.present?
   end
