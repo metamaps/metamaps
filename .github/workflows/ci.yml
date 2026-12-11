@@ -78,3 +78,69 @@ jobs:
 
       - name: Build webpack bundle
         run: npm run build
+
+  # browser tests (e2e/); the report with every test's videos is uploaded as an artifact
+  e2e:
+    runs-on: ubuntu-22.04
+
+    services:
+      # matches the postgres client tools preinstalled on ubuntu-22.04 (pg_dump/psql 14)
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_USER: metamaps
+          POSTGRES_PASSWORD: metamaps
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y imagemagick shared-mime-info libpq-dev postgresql-client
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      # the app's frontend and realtime server run on the old node in .nvmrc
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build webpack bundle
+        run: |
+          npm install --no-optional --no-audit && npm run build
+          echo "REALTIME_NODE_DIR=$(dirname "$(which node)")" >> "$GITHUB_ENV"
+
+      - name: Configure .env
+        run: |
+          cp .example-env .env
+          sed -i -e "s/^export DB_USERNAME=.*/export DB_USERNAME='metamaps'/" \
+                 -e "s/^export DB_PASSWORD=.*/export DB_PASSWORD='metamaps'/" .env
+
+      # playwright itself needs a current node
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Playwright
+        working-directory: e2e
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        working-directory: e2e
+        run: ./run.sh
+
+      - name: Upload report and videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 14
