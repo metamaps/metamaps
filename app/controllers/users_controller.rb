@@ -45,7 +45,7 @@ class UsersController < ApplicationController
         update_follow_settings(@user, params[:settings])
         @user.image = nil if params[:remove_image] == '1'
         @user.save
-        sign_in(@user, bypass: true)
+        bypass_sign_in(@user)
         respond_to do |format|
           format.html { redirect_to root_url, notice: 'Settings updated' }
         end
@@ -53,10 +53,10 @@ class UsersController < ApplicationController
         respond_to do |format|
           if correct_pass
             u = User.find(@user.id)
-            sign_in(u, bypass: true)
+            bypass_sign_in(u)
             format.html { redirect_to edit_user_path(@user), notice: @user.errors.to_a[0] }
           else
-            sign_in(@user, bypass: true)
+            bypass_sign_in(@user)
             format.html { redirect_to edit_user_path(@user), notice: 'Incorrect current password' }
           end
         end

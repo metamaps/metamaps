@@ -144,7 +144,7 @@ class SearchController < ApplicationController
     if term.present?
       @synapses = policy_scope(Synapse)
                   .where('LOWER("desc") like ?', '%' + term.downcase.strip + '%')
-                  .order('"desc"')
+                  .order(:desc)
 
       @synapses = @synapses.to_a.uniq(&:desc)
     elsif topic1id.present?

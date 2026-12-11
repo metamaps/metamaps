@@ -17,13 +17,13 @@ class TopicsController < ApplicationController
     if term.present?
       topics = policy_scope(Topic)
                .where('LOWER("name") like ?', term.downcase + '%')
-               .order('"name"')
+               .order(:name)
       map_topics = topics.select { |t| t&.metacode&.name == 'Metamap' }
       # prioritize topics which point to maps, over maps
       exclude = map_topics.length.positive? ? map_topics.map(&:name) : ['']
       maps = policy_scope(Map)
              .where('LOWER("name") like ? AND name NOT IN (?)', term.downcase + '%', exclude)
-             .order('"name"')
+             .order(:name)
     else
       topics = []
       maps = []

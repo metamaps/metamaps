@@ -42,7 +42,7 @@ class Map < ApplicationRecord
 
   after_create :after_created
   after_update :after_updated
-  after_save :update_deferring_topics_and_synapses, if: :permission_changed?
+  after_save :update_deferring_topics_and_synapses, if: :saved_change_to_permission?
   before_destroy :before_destroyed
 
   delegate :count, to: :topics, prefix: :topic # same as `def topic_count; topics.count; end`
@@ -148,12 +148,12 @@ class Map < ApplicationRecord
   end
 
   def after_updated
-    return unless ATTRS_TO_WATCH.any? { |k| changed_attributes.key?(k) }
+    return unless ATTRS_TO_WATCH.any? { |k| saved_change_to_attribute?(k) }
     ActionCable.server.broadcast 'map_' + id.to_s, type: 'mapUpdated'
   end
 
   def after_updated_async
-    return unless ATTRS_TO_WATCH.any? { |k| changed_attributes.key?(k) }
+    return unless ATTRS_TO_WATCH.any? { |k| saved_change_to_attribute?(k) }
     FollowService.follow(self, updated_by, 'contributed')
     # NotificationService.notify_followers(self, 'map_updated', changed_attributes)
     # or better yet publish an event

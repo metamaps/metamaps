@@ -19,6 +19,9 @@ module Metamaps
                                         :delayed_job
                                       end
 
+    # users.settings is a YAML-serialized UserPreference; Rails 5.2.8.1+ only loads permitted classes
+    config.active_record.yaml_column_permitted_classes = ['UserPreference']
+
     # Custom directories with classes and modules you want to be autoloadable.
     config.autoload_paths << Rails.root.join('app', 'decorators', 'services')
 

@@ -53,7 +53,7 @@ class Mapping < ApplicationRecord
   handle_asynchronously :after_created_async
 
   def after_updated
-    return unless (mappable_type == 'Topic') && (xloc_changed? || yloc_changed?)
+    return unless (mappable_type == 'Topic') && (saved_change_to_xloc? || saved_change_to_yloc?)
     meta = { 'x': xloc, 'y': yloc, 'mapping_id': id }
     Events::TopicMovedOnMap.publish!(mappable, map, updated_by, meta)
     ActionCable.server.broadcast('map_' + map.id.to_s, type: 'topicMoved',
@@ -62,7 +62,7 @@ class Mapping < ApplicationRecord
   end
 
   def after_updated_async
-    return unless (mappable_type == 'Topic') && (xloc_changed? || yloc_changed?)
+    return unless (mappable_type == 'Topic') && (saved_change_to_xloc? || saved_change_to_yloc?)
     FollowService.follow(map, updated_by, 'contributed')
   end
   handle_asynchronously :after_updated_async
