@@ -146,7 +146,7 @@ class SearchController < ApplicationController
                   .where('LOWER("desc") like ?', '%' + term.downcase.strip + '%')
                   .order('"desc"')
 
-      @synapses = @synapses.uniq(&:desc)
+      @synapses = @synapses.to_a.uniq(&:desc)
     elsif topic1id.present?
       one = policy_scope(Synapse).where(topic1_id: topic1id, topic2_id: topic2id)
       two = policy_scope(Synapse).where(topic2_id: topic1id, topic1_id: topic2id)

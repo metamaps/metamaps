@@ -104,7 +104,7 @@ class MapsController < ApplicationController
     respond_to do |format|
       format.json { render json: exporter.json }
       format.csv { send_data exporter.csv }
-      format.ttl { render text: exporter.rdf }
+      format.ttl { render plain: exporter.rdf, content_type: 'text/turtle' }
     end
   end
 
