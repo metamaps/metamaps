@@ -43,6 +43,14 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      # application.js requires the webpack bundle, so request specs that render pages need it built
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build webpack bundle
+        run: npm install --no-optional --no-audit && npm run build
+
       - name: Set up database
         run: |
           cp .example-env .env
