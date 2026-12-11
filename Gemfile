@@ -13,7 +13,7 @@ gem 'aws-sdk', '~> 2.7.0'
 gem 'best_in_place'
 gem 'delayed_job', '~> 4.1.5' # 4.2 needs rails 7.2; unpin when we get there
 gem 'delayed_job_active_record'
-gem 'devise'
+gem 'devise', '~> 4.4.3' # 4.3 has a syntax error on ruby >= 2.5
 gem 'doorkeeper'
 gem 'dotenv-rails'
 gem 'exception_notification'
