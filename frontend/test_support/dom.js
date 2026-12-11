@@ -1,7 +1,8 @@
 const jsdom = require('jsdom')
 
 const { JSDOM } = jsdom
-const dom = new JSDOM('<!doctype html><html><body></body></html>')
+// jsdom >= 11.12 throws on window.localStorage unless the document has a real origin
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'http://localhost/' })
 
 global.document = dom.window.document
 global.window = dom.window

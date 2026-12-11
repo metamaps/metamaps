@@ -3,7 +3,7 @@
 module ExceptionNotifierInDelayedJob
   def handle_failed_job(job, error)
     super
-    ExceptionNotfier.notify_exception(error)
+    ExceptionNotifier.notify_exception(error)
   end
 end
 
