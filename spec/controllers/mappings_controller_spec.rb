@@ -44,13 +44,12 @@ RSpec.describe MappingsController, type: :controller do
 
   describe 'PUT #update' do
     context 'with valid params' do
-      let(:new_attributes) { build(:mapping_random_location).attributes.except('id') }
-
       it 'updates the requested mapping' do
-        put :update, params: {
-          id: mapping.to_param, mapping: new_attributes
+        put :update, format: :json, params: {
+          id: mapping.to_param, mapping: { xloc: 123, yloc: -45 }
         }
-        mapping.reload
+        expect(response).to have_http_status(:no_content)
+        expect(mapping.reload).to have_attributes(xloc: 123, yloc: -45)
       end
 
       it 'assigns the requested mapping as @mapping' do
