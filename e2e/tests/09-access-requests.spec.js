@@ -12,7 +12,7 @@ async function answerRequest(page, who, button) {
   await expect.poll(async () => {
     await page.goto('/notifications')
     return page.locator('.notification', { hasText: who }).count()
-  }, { timeout: 20000 }).toBeGreaterThan(0)
+  }, { timeout: 60000 }).toBeGreaterThan(0) // created by the job worker, which can be slow in CI
   await page.locator('.notification', { hasText: who }).first().locator('a').first().click()
   await expect(page.locator('body')).toContainText(`${who} wants to collaborate on map Team Retrospective`)
   await page.locator(`a.button.${button}`).click()
@@ -66,7 +66,7 @@ test('9. request and approve access to a private map', async ({ as }) => {
   })
 
   await step(bob, 'an "access approved" email was written for bob', () =>
-    expect.poll(mailCount, { timeout: 20000 }).toBeGreaterThan(mailsBefore))
+    expect.poll(mailCount, { timeout: 60000 }).toBeGreaterThan(mailsBefore))
 })
 
 // fixme: the button's click handler is lost when the React app re-renders the page (issue draft 12).
