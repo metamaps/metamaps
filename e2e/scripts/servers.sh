@@ -36,11 +36,16 @@ start() {
   bundle exec rails server -p "$E2E_PORT" -b 127.0.0.1 -P "$E2E_TMP/puma.pid" > "$E2E_TMP/rails.log" 2>&1 &
   echo $! >> "$PIDS"
 
-  # the realtime server runs on the app's node version (.nvmrc), like production
+  # the realtime server runs on the app's node version (.nvmrc), like production:
+  # REALTIME_NODE_DIR (set in CI) or nvm, otherwise whatever node is on PATH
   (
-    # shellcheck disable=SC1091
-    source "$NVM_DIR/nvm.sh" && nvm use --silent "$(cat .nvmrc)" &&
-      exec ./node_modules/.bin/babel-node realtime/realtime-server.js
+    if [ -n "${REALTIME_NODE_DIR:-}" ]; then
+      export PATH="$REALTIME_NODE_DIR:$PATH"
+    elif [ -s "${NVM_DIR:-}/nvm.sh" ]; then
+      # shellcheck disable=SC1091
+      source "$NVM_DIR/nvm.sh" && nvm use --silent "$(cat .nvmrc)"
+    fi
+    exec ./node_modules/.bin/babel-node realtime/realtime-server.js
   ) > "$E2E_TMP/realtime.log" 2>&1 &
   echo $! >> "$PIDS"
 

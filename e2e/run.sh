@@ -11,6 +11,9 @@ scripts/prepare-db.sh || exit 1
 scripts/servers.sh start || { scripts/servers.sh stop; exit 1; }
 trap 'scripts/servers.sh stop' EXIT
 
-# shellcheck disable=SC1091
-source "$NVM_DIR/nvm.sh" && nvm use --silent 18 >/dev/null 2>&1 || true
+# playwright needs node >= 18; use nvm to get one if it's there, otherwise use what's on PATH
+if [ -s "${NVM_DIR:-}/nvm.sh" ]; then
+  # shellcheck disable=SC1091
+  source "$NVM_DIR/nvm.sh" && nvm use --silent 18 > /dev/null 2>&1 || true
+fi
 npx playwright test "$@"
