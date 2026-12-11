@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, master]
+  pull_request:
+
+jobs:
+  rspec:
+    # ruby 2.6 needs openssl 1.1, which 22.04's prebuilt rubies are built against
+    runs-on: ubuntu-22.04
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: metamaps
+          POSTGRES_PASSWORD: metamaps
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      RAILS_ENV: test
+      DB_USERNAME: metamaps
+      DB_PASSWORD: metamaps
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: metamaps
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # imagemagick: paperclip's `identify`; shared-mime-info: mimemagic's mime database
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y imagemagick shared-mime-info libpq-dev
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Set up database
+        run: |
+          cp .example-env .env
+          bundle exec rake db:create db:schema:load
+
+      - name: Run rspec
+        run: bundle exec rspec
+
+  javascript:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      # no lockfile yet, so this resolves the newest versions package.json allows
+      - name: Install packages
+        run: npm install --no-optional --no-audit
+
+      - name: Run mocha tests
+        run: npm test
+
+      - name: Build webpack bundle
+        run: npm run build
