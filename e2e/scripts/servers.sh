@@ -49,7 +49,8 @@ start() {
   ) > "$E2E_TMP/realtime.log" 2>&1 &
   echo $! >> "$PIDS"
 
-  bundle exec rake jobs:work > "$E2E_TMP/worker.log" 2>&1 &
+  # poll for jobs every second (default 5) so notifications show up quickly in tests
+  SLEEP_DELAY=1 bundle exec rake jobs:work > "$E2E_TMP/worker.log" 2>&1 &
   echo $! >> "$PIDS"
 
   wait_for_port "$NODE_REALTIME_PORT"
