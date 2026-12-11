@@ -194,6 +194,33 @@ async function drag(page, from, to, { alt = false } = {}) {
   if (alt) await page.keyboard.up('Alt')
 }
 
+// names of topics drawn on the canvas: filtered ones fade to alpha 0, hidden ones leave the graph
+async function visibleTopics(page) {
+  return page.evaluate(() => {
+    const names = []
+    window.Metamaps.Visualize.mGraph.graph.eachNode(node => {
+      const topic = node.getData('topic')
+      if (topic && node.getData('alpha') > 0) names.push(topic.get('name'))
+    })
+    return names.sort()
+  })
+}
+
+// descriptions of the connections drawn on the canvas
+async function visibleSynapses(page) {
+  return page.evaluate(() => {
+    // each edge is listed from both ends, so collect by synapse id
+    const seen = {}
+    window.Metamaps.Visualize.mGraph.graph.eachNode(node => {
+      node.eachAdjacency(edge => {
+        if (edge.getData('alpha') === 0) return
+        for (const synapse of edge.getData('synapses') || []) seen[synapse.id] = synapse.get('desc')
+      })
+    })
+    return Object.values(seen).sort()
+  })
+}
+
 // run a query against the e2e database (for checks the UI can't show)
 function sql(query) {
   return execFileSync('bash', ['-c', `source "${path.join(__dirname, 'scripts', 'env.sh')}" && psql -Atq "$E2E_DB" -c "$1"`, '_', query])
@@ -244,5 +271,6 @@ async function connectTopics(page, from, to, label) {
 
 module.exports = {
   test, expect, step, login, openMap, waitForMap, fitMap, topicNames, synapses, topicPoint, topicMapCoords,
-  emptyCanvasPoint, drag, sql, newMap, addTopic, connectTopics, selectTopic, USERS, PASSWORD
+  emptyCanvasPoint, drag, sql, newMap, addTopic, connectTopics, selectTopic, visibleTopics, visibleSynapses,
+  USERS, PASSWORD
 }
