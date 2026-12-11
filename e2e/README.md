@@ -53,5 +53,10 @@ The map is drawn on a `<canvas>`, so there's no page markup to inspect for topic
 | 8 | `08-permissions` | non-collaborator, collaborator, logged out, private maps |
 | 9 | `09-access-requests` | request access, approve and decline from notifications; button itself (9b) is `fixme` |
 | 10 | `10-import-export` | paste CSV to import; export CSV and JSON |
+| 11 | `11-filters` | filter by metacode, mapper and connection type; NONE/ALL; filters don't change data and reset on reload |
+| 12 | `12-hide` | Ctrl+H hides a topic and its connections for you only, until reload; works without edit rights |
+| 13 | `13-fork-map` | "Save To New Map" copies only the topics that pass the filters; the copy is yours and remembers its source |
+| 14 | `14-topic-page` | topic page shows connected topics; private topics: sign in (logged out), home page (stranger), visible (owner) |
+| 15 | `15-search` | search topics, maps and mappers and open results; private topics hidden from others; "add to map" (15b) is `fixme` |
 
 Tests marked `fixme` are written to the behaviour we'd expect and are skipped until the app bug they document is fixed. See the comment above each one.
