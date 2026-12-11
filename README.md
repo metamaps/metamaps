@@ -1,7 +1,7 @@
 Metamaps
 =======
 
-[![Build Status](https://travis-ci.org/metamaps/metamaps.svg?branch=develop)](https://travis-ci.org/metamaps/metamaps)
+[![CI](https://github.com/metamaps/metamaps/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/metamaps/metamaps/actions/workflows/ci.yml)
 [![Code Climate](https://codeclimate.com/github/metamaps/metamaps/badges/gpa.svg)](https://codeclimate.com/github/metamaps/metamaps)
 
 ## What is Metamaps?

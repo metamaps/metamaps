@@ -4,10 +4,10 @@ Install rvm (ruby version manager)
 
     \curl -sSL https://get.rvm.io | bash -s stable --rails
  
-Use rvm to install Ruby version 2.3.0
+Use rvm to install Ruby version 2.6.10
 
-    rvm install 2.3.0 --with-gcc=clang
-    rvm use 2.3.0
+    rvm install 2.6.10 --with-openssl-dir=$(brew --prefix openssl@1.1)
+    rvm use 2.6.10
 
 Now install homebrew. (a package manager for mac)
 

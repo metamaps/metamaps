@@ -41,7 +41,7 @@ class AccessController < ApplicationController
 
   # GET maps/:id/approve_access/:request_id
   def approve_access
-    request = AccessRequest.find(params[:request_id])
+    request = @map.access_requests.find(params[:request_id])
     request.approve # also marks mailboxer notification as read
     respond_to do |format|
       format.html { redirect_to map_path(@map), notice: 'Request was approved' }
@@ -50,7 +50,7 @@ class AccessController < ApplicationController
 
   # GET maps/:id/deny_access/:request_id
   def deny_access
-    request = AccessRequest.find(params[:request_id])
+    request = @map.access_requests.find(params[:request_id])
     request.deny # also marks mailboxer notification as read
     respond_to do |format|
       format.html { redirect_to map_path(@map), notice: 'Request was turned down' }
@@ -59,7 +59,7 @@ class AccessController < ApplicationController
 
   # POST maps/:id/approve_access/:request_id
   def approve_access_post
-    request = AccessRequest.find(params[:request_id])
+    request = @map.access_requests.find(params[:request_id])
     request.approve
     respond_to do |format|
       format.js
@@ -71,7 +71,7 @@ class AccessController < ApplicationController
 
   # POST maps/:id/deny_access/:request_id
   def deny_access_post
-    request = AccessRequest.find(params[:request_id])
+    request = @map.access_requests.find(params[:request_id])
     request.deny
     respond_to do |format|
       format.js
