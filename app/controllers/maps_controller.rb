@@ -118,8 +118,7 @@ class MapsController < ApplicationController
 
     respond_to do |format|
       format.json do
-        head :bad_request unless valid_event
-        head :ok
+        head(valid_event ? :ok : :bad_request)
       end
     end
   end
