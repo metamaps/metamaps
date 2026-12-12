@@ -11,7 +11,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:16
+        image: postgres:18
         env:
           POSTGRES_USER: metamaps
           POSTGRES_PASSWORD: metamaps
@@ -83,9 +83,10 @@ jobs:
     runs-on: ubuntu-26.04
 
     services:
-      # same server as the rspec job; the apt postgresql-client is newer, and pg_dump works against older servers
+      # must match the postgresql-client that 26.04 installs (18): the e2e reset replays a pg_dump,
+      # and newer pg_dump output (e.g. SET transaction_timeout) fails on an older server
       postgres:
-        image: postgres:16
+        image: postgres:18
         env:
           POSTGRES_USER: metamaps
           POSTGRES_PASSWORD: metamaps
