@@ -37,7 +37,7 @@ class MessagesController < ApplicationController
     authorize @message
 
     respond_to do |format|
-      if @message.update_attributes(message_params)
+      if @message.update(message_params)
         format.json { head :no_content }
       else
         format.json { render json: @message.errors, status: :unprocessable_entity }

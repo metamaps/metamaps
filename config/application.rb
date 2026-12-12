@@ -19,6 +19,9 @@ module Metamaps
                                         :delayed_job
                                       end
 
+    # the 6.1 default; DeliveryJob is removed in 6.1. Already-queued DeliveryJob jobs still run on 6.0
+    config.action_mailer.delivery_job = 'ActionMailer::MailDeliveryJob'
+
     # users.settings is a YAML-serialized UserPreference; Rails 5.2.8.1+ only loads permitted classes
     config.active_record.yaml_column_permitted_classes = ['UserPreference']
 

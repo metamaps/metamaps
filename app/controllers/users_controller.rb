@@ -23,7 +23,7 @@ class UsersController < ApplicationController
 
     if user_params[:password] == '' && user_params[:password_confirmation] == ''
       # not trying to change the password
-      if @user.update_attributes(user_params.except(:password, :password_confirmation))
+      if @user.update(user_params.except(:password, :password_confirmation))
         update_follow_settings(@user, params[:settings])
         @user.image = nil if params[:remove_image] == '1'
         @user.save
@@ -41,7 +41,7 @@ class UsersController < ApplicationController
       # trying to change the password
       correct_pass = @user.valid_password?(params[:current_password])
 
-      if correct_pass && @user.update_attributes(user_params)
+      if correct_pass && @user.update(user_params)
         update_follow_settings(@user, params[:settings])
         @user.image = nil if params[:remove_image] == '1'
         @user.save

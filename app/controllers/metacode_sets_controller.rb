@@ -76,7 +76,7 @@ class MetacodeSetsController < ApplicationController
     @metacode_set = MetacodeSet.find(params[:id])
 
     respond_to do |format|
-      if @metacode_set.update_attributes(metacode_set_params)
+      if @metacode_set.update(metacode_set_params)
 
         # build an array of the IDs of the metacodes currently in the set
         current_metacodes = @metacode_set.metacodes.map { |m| m.id.to_s }

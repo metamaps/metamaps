@@ -19,7 +19,7 @@
  * ["falseValue", "trueValue"]
 
  */
-//= require jquery.autosize
+//= require ./jquery.autosize
 
 function BestInPlaceEditor(e) {
     'use strict';
