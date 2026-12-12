@@ -373,7 +373,7 @@ const Import = {
           $.get('/hacks/load_url_title', {
             url
           }, function success(data, textStatus) {
-            if (typeof data === 'string' && data.trim() === '') return
+            if (!data || !data.success || !data.title) return
             var selector = '.showcard #topic_' + topic.get('id') + ' .best_in_place'
             if ($(selector).find('form').length > 0) {
               $(selector).find('textarea, input').val(data.title)

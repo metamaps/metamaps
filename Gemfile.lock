@@ -225,8 +225,8 @@ GEM
     pundit_extra (0.3.0)
     racc (1.8.1)
     rack (2.2.26)
-    rack-attack (5.0.1)
-      rack
+    rack-attack (6.8.0)
+      rack (>= 1.0, < 4)
     rack-cors (1.0.1)
     rack-test (2.3.0)
       rack (>= 1.3)
