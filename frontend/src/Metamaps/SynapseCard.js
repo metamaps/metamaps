@@ -1,6 +1,7 @@
 /* global $ */
 import Active from './Active'
 import Control from './Control'
+import DataModel from './DataModel'
 import Mapper from './Mapper'
 import Visualize from './Visualize'
 
@@ -166,11 +167,14 @@ const SynapseCard = {
     u += '<div class="tip">' + synapse.get('user_name') + '</div></div>'
     $('#editSynLowerBar').append(u)
 
-    // get mapper image
+    // get mapper image: the map's mapper list usually has it; /users/:id.json needs a login
     var setMapperImage = function(mapper) {
       $('#edgeUser img').attr('src', mapper.get('image'))
     }
-    Mapper.get(synapse.get('user_id'), setMapperImage)
+    var known = DataModel.Mappers && DataModel.Mappers.get(synapse.get('user_id'))
+    if (known) setMapperImage(known)
+    else if (Active.Mapper) Mapper.get(synapse.get('user_id'), setMapperImage)
+    else $('#edgeUser img').attr('src', synapse.get('user_image'))
   },
 
   add_perms_form: function(synapse) {

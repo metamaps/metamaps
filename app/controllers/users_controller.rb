@@ -2,6 +2,7 @@
 
 class UsersController < ApplicationController
   before_action :require_user, only: %i[edit update updatemetacodes update_metacode_focus]
+  before_action :require_user_json, only: %i[show details]
 
   respond_to :html, :json
 
@@ -106,6 +107,11 @@ class UsersController < ApplicationController
   end
 
   private
+
+  # JSON callers get a 401 rather than the HTML login redirect
+  def require_user_json
+    head :unauthorized unless authenticated?
+  end
 
   def update_follow_settings(user, settings)
     user.settings.follow_topic_on_created = settings[:follow_topic_on_created]
