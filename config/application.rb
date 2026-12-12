@@ -37,8 +37,8 @@ module Metamaps
     # users.settings is a YAML-serialized UserPreference; Rails 5.2.8.1+ only loads permitted classes
     config.active_record.yaml_column_permitted_classes = ['UserPreference']
 
-    # the 7.0 default (we don't call load_defaults); the old handling is removed in 7.1
-    config.active_record.legacy_connection_handling = false
+    # 6.1's cache format goes away in 7.2. Rails.cache isn't used directly, and 7.1 reads older entries
+    config.active_support.cache_format_version = 7.1
 
     # Custom directories with classes and modules you want to be autoloadable.
     config.autoload_paths << Rails.root.join('app', 'decorators', 'services')
