@@ -79,10 +79,10 @@ RSpec.describe 'export, search, topics and explore', type: :request do
       expect(Event.where(kind: 'conversation_started_on_map', map: map).count).to eq 1
     end
 
-    it 'answers an unknown event with 200 and records nothing (issue draft 03: should be 400)' do
+    it 'answers an unknown event with 400 and records nothing' do
       sign_in stranger
       post_json "/maps/#{map.id}/events/dance"
-      expect(response).to have_http_status(:ok)
+      expect(response).to have_http_status(:bad_request)
       expect(Event.where(map: map, kind: 'conversation_started_on_map').count).to eq 0
     end
   end

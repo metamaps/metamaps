@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 ruby '3.4.13'
 
-gem 'rails', '~> 8.0.3'
+gem 'rails', '~> 8.1.1'
 
 # no longer default gems as of ruby 3.4 (benchmark and ostruct: ruby 4)
 gem 'base64'
@@ -19,7 +19,7 @@ gem 'active_model_serializers'
 gem 'aws-sdk-s3' # paperclip's S3 storage
 gem 'delayed_job'
 gem 'delayed_job_active_record'
-gem 'devise', '~> 4.7'
+gem 'devise', '~> 5.0'
 gem 'doorkeeper', '~> 5.8'
 gem 'dotenv-rails'
 gem 'exception_notification'
