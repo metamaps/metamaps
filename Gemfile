@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 ruby '3.4.13'
 
-gem 'rails', '~> 7.0.8'
+gem 'rails', '~> 7.1.5'
 
 # no longer default gems as of ruby 3.4 (benchmark and ostruct: ruby 4)
 gem 'base64'
