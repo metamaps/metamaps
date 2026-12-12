@@ -130,23 +130,50 @@ RSpec.describe 'accounts', type: :request do
   end
 
   describe 'GET /users/:id.json and /users/:id/details.json' do
-    # pinned so changes are deliberate (issue draft 07 plans to require login)
-    it 'returns id, name, image and admin, without logging in' do
-      get "/users/#{inviter.id}.json"
-      expect(response).to have_http_status(:ok)
-      expect(JSON.parse(response.body).keys).to match_array %w[id name image admin]
+    let(:viewer) { create(:user) }
+    let!(:admin) { create(:user, admin: true) }
+
+    context 'logged out' do
+      it 'refuses both, so the user list can\'t be enumerated' do
+        get "/users/#{inviter.id}.json"
+        expect(response).to have_http_status(:unauthorized)
+        get "/users/#{inviter.id}/details.json"
+        expect(response).to have_http_status(:unauthorized)
+        expect(response.body).not_to include(inviter.name)
+      end
+
+      it 'finds nobody through the mapper search' do
+        get '/search/mappers', params: { term: inviter.name[0..2] }
+        expect(JSON.parse(response.body)).to eq []
+      end
     end
 
-    it 'never includes the email or invite code' do
-      get "/users/#{inviter.id}.json"
-      expect(response.body).not_to include(inviter.email, inviter.code)
-    end
+    context 'signed in' do
+      before { sign_in viewer }
 
-    it 'returns profile details, without logging in' do
-      get "/users/#{inviter.id}/details.json"
-      expect(response).to have_http_status(:ok)
-      inviter.reload
-      expect(JSON.parse(response.body)).to include('name' => inviter.name, 'generation' => inviter.generation)
+      it 'returns id, name and image, but not whether they are an admin' do
+        get "/users/#{admin.id}.json"
+        expect(response).to have_http_status(:ok)
+        expect(JSON.parse(response.body).keys).to match_array %w[id name image]
+      end
+
+      it 'never includes the email or invite code' do
+        get "/users/#{inviter.id}.json"
+        expect(response.body).not_to include(inviter.email, inviter.code)
+      end
+
+      it 'returns profile details' do
+        get "/users/#{inviter.id}/details.json"
+        expect(response).to have_http_status(:ok)
+        inviter.reload
+        expect(JSON.parse(response.body)).to include('name' => inviter.name, 'generation' => inviter.generation)
+      end
+
+      it 'still tells you about your own admin flag on every page' do
+        sign_in admin
+        get '/'
+        expect(response.body).to match(/Metamaps\.ServerData\.ActiveMapper = \{[^\n]*"admin":true/)
+      end
     end
   end
 end

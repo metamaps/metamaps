@@ -24,6 +24,14 @@ RSpec.describe 'users API', type: :request do
     expect(JSON.parse(response.body)['data']['id']).to eq record.id
   end
 
+  it 'refuses to list or show users without a token' do
+    get '/api/v2/users'
+    expect(response).to have_http_status(:forbidden)
+    get "/api/v2/users/#{record.id}"
+    expect(response).to have_http_status(:forbidden)
+    expect(response.body).not_to include(record.name)
+  end
+
   it 'GET /api/v2/users/current' do
     get '/api/v2/users/current', params: { access_token: token }
 

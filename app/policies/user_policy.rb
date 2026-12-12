@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 class UserPolicy < ApplicationPolicy
+  # profiles are only for signed-in users, so logged-out visitors can't list every account
   def index?
-    true
+    user.present?
   end
 
   def show?
-    true
+    user.present?
   end
 
   def create?
@@ -40,7 +41,7 @@ class UserPolicy < ApplicationPolicy
 
   class Scope < Scope
     def resolve
-      scope.all
+      user.present? ? scope.all : scope.none
     end
   end
 end

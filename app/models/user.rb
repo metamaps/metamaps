@@ -55,8 +55,8 @@ class User < ApplicationRecord
   def as_json(options = {})
     json = { id: id,
              name: name,
-             image: image.url(:sixtyfour),
-             admin: admin }
+             image: image.url(:sixtyfour) }
+    json['admin'] = admin if options[:admin]
     if options[:follows]
       json['follows'] = {
         topics: following.active.where(followed_type: 'Topic').to_a.map(&:followed_id),
