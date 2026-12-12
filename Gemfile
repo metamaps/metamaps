@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 ruby '3.4.13'
 
-gem 'rails', '~> 7.1.5'
+gem 'rails', '~> 7.2.2'
 
 # no longer default gems as of ruby 3.4 (benchmark and ostruct: ruby 4)
 gem 'base64'
@@ -17,7 +17,7 @@ gem 'ostruct'
 
 gem 'active_model_serializers'
 gem 'aws-sdk-s3' # paperclip's S3 storage
-gem 'delayed_job', '~> 4.1.5' # 4.2 needs rails 7.2; unpin when we get there
+gem 'delayed_job'
 gem 'delayed_job_active_record'
 gem 'devise', '~> 4.7'
 gem 'doorkeeper', '~> 5.8'
