@@ -25,7 +25,7 @@ Rails.application.configure do
   # Print deprecation notices to the Rails logger
   config.active_support.deprecation = :log
 
-  config.action_mailer.preview_path = Rails.root.join('spec', 'mailers', 'previews')
+  config.action_mailer.preview_paths = [Rails.root.join('spec', 'mailers', 'previews').to_s]
 
   # Expands the lines which load the assets
   config.assets.debug = false
