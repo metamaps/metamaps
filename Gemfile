@@ -1,14 +1,12 @@
 # frozen_string_literal: true
 
 source 'https://rubygems.org'
-ruby '2.6.10'
+ruby '2.7.8'
 
 gem 'rails', '~> 6.0.6'
 
 # transitive; newer ffi needs ruby 3. remove once we're on ruby 3
 gem 'ffi', '~> 1.15.5'
-# transitive; 1.14+ needs ruby 2.7. remove once we're on ruby 2.7
-gem 'nokogiri', '~> 1.13.10'
 
 gem 'active_model_serializers'
 gem 'aws-sdk', '~> 2.7.0'
