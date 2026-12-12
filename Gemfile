@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 ruby '2.6.10'
 
-gem 'rails', '~> 5.2.8'
+gem 'rails', '~> 6.0.6'
 
 # transitive; newer ffi needs ruby 3. remove once we're on ruby 3
 gem 'ffi', '~> 1.15.5'
@@ -12,10 +12,9 @@ gem 'nokogiri', '~> 1.13.10'
 
 gem 'active_model_serializers'
 gem 'aws-sdk', '~> 2.7.0'
-gem 'best_in_place'
 gem 'delayed_job', '~> 4.1.5' # 4.2 needs rails 7.2; unpin when we get there
 gem 'delayed_job_active_record'
-gem 'devise', '~> 4.4.3' # 4.3 has a syntax error on ruby >= 2.5
+gem 'devise', '~> 4.7'
 gem 'doorkeeper'
 gem 'dotenv-rails'
 gem 'exception_notification'
@@ -39,6 +38,7 @@ gem 'sucker_punch'
 gem 'jquery-rails'
 gem 'jquery-ui-rails'
 gem 'sass-rails'
+gem 'sprockets', '~> 3.7' # 4 needs app/assets/config/manifest.js; separate change
 gem 'uglifier'
 
 group :test do
