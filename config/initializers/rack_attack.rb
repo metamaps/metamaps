@@ -1,8 +1,15 @@
 # frozen_string_literal: true
 
+# Rack::Attack adds its own middleware (rack-attack 6+ has a railtie).
 module Rack
   class Attack
-    Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
+    # Shared by every app process, so the limits are per server rather than
+    # per process. Redis errors are rescued, so throttling fails open.
+    Rack::Attack.cache.store = if Rails.env.production? && ENV['REDISTOGO_URL'].present?
+                                 Redis.new(url: ENV['REDISTOGO_URL'])
+                               else
+                                 ActiveSupport::Cache::MemoryStore.new
+                               end
 
     # Throttle all requests by IP (60rpm)
     #
@@ -20,7 +27,7 @@ module Rack
 
     # Throttle POST requests to /login by email param
     #
-    # Key: "rack::attack:#{Time.now.to_i/:period}:logins/email:#{req.email}"
+    # Key: "rack::attack:#{Time.now.to_i/:period}:logins/email:#{email}"
     #
     # Note: This creates a problem where a malicious user could intentionally
     # throttle logins for another user and force their login requests to be
@@ -28,13 +35,14 @@ module Rack
     # on wood!)
     throttle('logins/email', limit: 5, period: 20.seconds) do |req|
       if req.path == '/login' && req.post?
-        # return the email if present, nil otherwise
-        req.params['email'].presence
+        # the Devise form posts user[email]; return it if present, nil otherwise
+        email = req.params['user'].is_a?(Hash) ? req.params['user']['email'] : nil
+        email.to_s.downcase.strip.presence
       end
     end
 
     throttle('load_url_title/req/5mins/ip', limit: 300, period: 5.minutes) do |req|
-      req.ip if req.path == 'hacks/load_url_title'
+      req.ip if req.path == '/hacks/load_url_title'
     end
     throttle('load_url_title/req/1s/ip', limit: 5, period: 1.second) do |req|
       # If the return value is truthy, the cache key for the return value
@@ -43,12 +51,12 @@ module Rack
       #
       # If falsy, the cache key is neither incremented nor checked.
 
-      req.ip if req.path == 'hacks/load_url_title'
+      req.ip if req.path == '/hacks/load_url_title'
     end
 
-    self.throttled_response = lambda do |env|
+    self.throttled_responder = lambda do |request|
       now = Time.zone.now
-      match_data = env['rack.attack.match_data']
+      match_data = request.env['rack.attack.match_data']
       period = match_data[:period]
       limit = match_data[:limit]
 
