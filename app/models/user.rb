@@ -22,7 +22,7 @@ class User < ApplicationRecord
 
   devise :database_authenticatable, :recoverable, :rememberable, :trackable, :registerable
 
-  serialize :settings, UserPreference
+  serialize :settings, type: UserPreference, coder: YAML, yaml: { permitted_classes: [UserPreference] }
 
   validates :password, presence: true,
                        length: { within: 8..40 },
