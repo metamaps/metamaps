@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 ruby '2.7.8'
 
-gem 'rails', '~> 6.0.6'
+gem 'rails', '~> 6.1.7'
 
 # transitive; newer ffi needs ruby 3. remove once we're on ruby 3
 gem 'ffi', '~> 1.15.5'
