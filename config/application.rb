@@ -40,6 +40,9 @@ module Metamaps
     # 6.1's cache format goes away in 7.2. Rails.cache isn't used directly, and 7.1 reads older entries
     config.active_support.cache_format_version = 7.1
 
+    # to_time keeps the receiver's timezone; the only behaviour in Rails 8.1
+    config.active_support.to_time_preserves_timezone = :zone
+
     # Custom directories with classes and modules you want to be autoloadable.
     config.autoload_paths << Rails.root.join('app', 'decorators', 'services')
 
