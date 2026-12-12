@@ -3,7 +3,7 @@
 source 'https://rubygems.org'
 ruby '3.4.13'
 
-gem 'rails', '~> 6.1.7'
+gem 'rails', '~> 7.0.8'
 
 # no longer default gems as of ruby 3.4 (benchmark and ostruct: ruby 4)
 gem 'base64'
@@ -44,7 +44,7 @@ gem 'jquery-rails'
 gem 'jquery-ui-rails'
 gem 'sass-rails'
 gem 'sprockets', '~> 3.7' # 4 needs app/assets/config/manifest.js; separate change
-gem 'uglifier'
+gem 'terser' # uglifier can't parse the ES6 in Rails 7's action_cable.js
 
 group :test do
   gem 'brakeman', require: false
