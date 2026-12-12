@@ -166,7 +166,7 @@ class Topic < ApplicationRecord
     meta['changed'] = saved_changes.keys.select { |k| ATTRS_TO_WATCH.include?(k) }
     Events::TopicUpdated.publish!(self, updated_by, meta)
     maps.each do |map|
-      ActionCable.server.broadcast 'map_' + map.id.to_s, type: 'topicUpdated', id: id
+      ActionCable.server.broadcast "map_#{map.id}", { type: 'topicUpdated', id: id }
     end
   end
 

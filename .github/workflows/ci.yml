@@ -7,7 +7,6 @@ on:
 
 jobs:
   rspec:
-    # ruby 2.7 needs openssl 1.1, which 22.04's prebuilt rubies are built against
     runs-on: ubuntu-22.04
 
     services:

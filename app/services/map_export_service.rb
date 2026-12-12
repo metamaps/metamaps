@@ -18,7 +18,7 @@ class MapExportService
   end
 
   def csv(options = {})
-    CSV.generate(options) do |csv|
+    CSV.generate(**options) do |csv|
       to_spreadsheet.each do |line|
         csv << line
       end

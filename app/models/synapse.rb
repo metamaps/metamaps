@@ -91,7 +91,7 @@ class Synapse < ApplicationRecord
     meta['changed'] = saved_changes.keys.select { |k| ATTRS_TO_WATCH.include?(k) }
     Events::SynapseUpdated.publish!(self, updated_by, meta)
     maps.each do |map|
-      ActionCable.server.broadcast 'map_' + map.id.to_s, type: 'synapseUpdated', id: id
+      ActionCable.server.broadcast "map_#{map.id}", { type: 'synapseUpdated', id: id }
     end
   end
 

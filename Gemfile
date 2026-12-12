@@ -1,26 +1,33 @@
 # frozen_string_literal: true
 
 source 'https://rubygems.org'
-ruby '2.7.8'
+ruby '3.4.13'
 
 gem 'rails', '~> 6.1.7'
 
-# transitive; newer ffi needs ruby 3. remove once we're on ruby 3
-gem 'ffi', '~> 1.15.5'
+# no longer default gems as of ruby 3.4 (benchmark and ostruct: ruby 4)
+gem 'base64'
+gem 'benchmark'
+gem 'bigdecimal'
+gem 'csv'
+gem 'drb'
+gem 'mutex_m'
+gem 'observer'
+gem 'ostruct'
 
 gem 'active_model_serializers'
-gem 'aws-sdk', '~> 2.7.0'
+gem 'aws-sdk-s3' # paperclip's S3 storage
 gem 'delayed_job', '~> 4.1.5' # 4.2 needs rails 7.2; unpin when we get there
 gem 'delayed_job_active_record'
 gem 'devise', '~> 4.7'
-gem 'doorkeeper'
+gem 'doorkeeper', '~> 5.8'
 gem 'dotenv-rails'
 gem 'exception_notification'
 gem 'httparty'
 gem 'json'
 gem 'kaminari'
 gem 'mailboxer'
-gem 'paperclip'
+gem 'kt-paperclip' # maintained fork of paperclip, which stopped at Ruby 2
 gem 'pg'
 gem 'puma'
 gem 'pundit'
@@ -56,5 +63,4 @@ group :development, :test do
   gem 'pry-rails'
   gem 'rubocop', '~> 0.48.1' # match code climate https://github.com/tootsuite/mastodon/issues/1758
   gem 'timecop'
-  gem 'tunemygc'
 end
