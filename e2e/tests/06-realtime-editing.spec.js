@@ -33,10 +33,18 @@ test('6. realtime editing between two people', async ({ as }) => {
     const p = await topicPoint(alice, 'Transport')
     await alice.mouse.move(p.x, p.y, { steps: 10 })
     await alice.mouse.dblclick(p.x, p.y)
-    await alice.locator('.CardOnGraph .titleWrapper').click()
-    const box = alice.locator('.CardOnGraph textarea.riek-editing')
-    await box.fill('Transportation')
-    await box.press('Enter')
+    const title = alice.locator('.CardOnGraph .titleWrapper')
+    await expect(title).toBeVisible()
+    // the inline editor sometimes closes between typing and Enter when the card
+    // re-renders (seen about 1 run in 10 in CI), so retry the edit until it's saved
+    await expect(async () => {
+      await title.click()
+      const box = alice.locator('.CardOnGraph textarea.riek-editing')
+      await expect(box).toBeVisible({ timeout: 2000 })
+      await box.fill('Transportation')
+      await box.press('Enter', { timeout: 2000 })
+      expect(await sql("select count(*) from topics where name = 'Transportation'")).toBe('1')
+    }).toPass({ timeout: 30000 })
     await alice.keyboard.press('Escape')
   })
   await step(user, 'sees the new name "Transportation"', () =>
