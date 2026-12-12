@@ -149,7 +149,7 @@ class Map < ApplicationRecord
 
   def after_updated
     return unless ATTRS_TO_WATCH.any? { |k| saved_change_to_attribute?(k) }
-    ActionCable.server.broadcast 'map_' + id.to_s, type: 'mapUpdated'
+    ActionCable.server.broadcast "map_#{id}", { type: 'mapUpdated' }
   end
 
   def after_updated_async

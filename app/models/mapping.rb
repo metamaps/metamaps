@@ -30,17 +30,19 @@ class Mapping < ApplicationRecord
 
   def after_created
     if mappable_type == 'Topic'
-      ActionCable.server.broadcast 'map_' + map.id.to_s, type: 'topicAdded', topic: mappable.filtered, mapping_id: id
+      ActionCable.server.broadcast "map_#{map.id}", { type: 'topicAdded', topic: mappable.filtered, mapping_id: id }
       meta = { 'x': xloc, 'y': yloc, 'mapping_id': id }
       Events::TopicAddedToMap.publish!(mappable, map, user, meta)
     elsif mappable_type == 'Synapse'
       ActionCable.server.broadcast(
-        'map_' + map.id.to_s,
-        type: 'synapseAdded',
-        synapse: mappable.filtered,
-        topic1: mappable.topic1&.filtered,
-        topic2: mappable.topic2&.filtered,
-        mapping_id: id
+        "map_#{map.id}",
+        {
+          type: 'synapseAdded',
+          synapse: mappable.filtered,
+          topic1: mappable.topic1&.filtered,
+          topic2: mappable.topic2&.filtered,
+          mapping_id: id
+        }
       )
       meta = { 'mapping_id': id }
       Events::SynapseAddedToMap.publish!(mappable, map, user, meta)
@@ -56,9 +58,8 @@ class Mapping < ApplicationRecord
     return unless (mappable_type == 'Topic') && (saved_change_to_xloc? || saved_change_to_yloc?)
     meta = { 'x': xloc, 'y': yloc, 'mapping_id': id }
     Events::TopicMovedOnMap.publish!(mappable, map, updated_by, meta)
-    ActionCable.server.broadcast('map_' + map.id.to_s, type: 'topicMoved',
-                                                       id: mappable.id, mapping_id: id,
-                                                       x: xloc, y: yloc)
+    ActionCable.server.broadcast("map_#{map.id}", { type: 'topicMoved', id: mappable.id, mapping_id: id,
+                                                   x: xloc, y: yloc })
   end
 
   def after_updated_async
@@ -77,10 +78,10 @@ class Mapping < ApplicationRecord
     meta = { 'mapping_id': id }
     if mappable_type == 'Topic'
       Events::TopicRemovedFromMap.publish!(mappable, map, updated_by, meta)
-      ActionCable.server.broadcast 'map_' + map.id.to_s, type: 'topicRemoved', id: mappable.id, mapping_id: id
+      ActionCable.server.broadcast "map_#{map.id}", { type: 'topicRemoved', id: mappable.id, mapping_id: id }
     elsif mappable_type == 'Synapse'
       Events::SynapseRemovedFromMap.publish!(mappable, map, updated_by, meta)
-      ActionCable.server.broadcast 'map_' + map.id.to_s, type: 'synapseRemoved', id: mappable.id, mapping_id: id
+      ActionCable.server.broadcast "map_#{map.id}", { type: 'synapseRemoved', id: mappable.id, mapping_id: id }
     end
     FollowService.follow(map, updated_by, 'contributed')
   end

@@ -19,7 +19,7 @@ class Message < ApplicationRecord
   end
 
   def after_created
-    ActionCable.server.broadcast 'map_' + resource.id.to_s, type: 'messageCreated', message: as_json
+    ActionCable.server.broadcast "map_#{resource.id}", { type: 'messageCreated', message: as_json }
   end
 
   def after_created_async
