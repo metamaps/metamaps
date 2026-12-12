@@ -7,7 +7,7 @@ on:
 
 jobs:
   rspec:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
 
     services:
       postgres:
@@ -59,7 +59,7 @@ jobs:
         run: bundle exec rspec
 
   javascript:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v4
@@ -80,12 +80,12 @@ jobs:
 
   # browser tests (e2e/); the report with every test's videos is uploaded as an artifact
   e2e:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
 
     services:
-      # matches the postgres client tools preinstalled on ubuntu-22.04 (pg_dump/psql 14)
+      # same server as the rspec job; the apt postgresql-client is newer, and pg_dump works against older servers
       postgres:
-        image: postgres:14
+        image: postgres:16
         env:
           POSTGRES_USER: metamaps
           POSTGRES_PASSWORD: metamaps
