@@ -53,4 +53,5 @@ export RUBY_GC_OLDMALLOC_LIMIT_GROWTH_FACTOR=1.4
 
 # for a uniq ordered list of env vars:
 ##   grep -rIsoh -P "(?<=ENV)(\.fetch\(|\[).[A-Z_]+.(\)|\])" | grep -oP "[A-Z_]+" | sort -u > temp 
-
+# production only: browser origins allowed to open ActionCable (/cable), comma-separated
+# export ACTION_CABLE_ALLOWED_ORIGINS='https://metamaps.cc'
