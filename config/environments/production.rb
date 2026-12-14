@@ -4,9 +4,9 @@
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb
 
-  config.action_cable.allowed_request_origins = [
-    'https://metamaps.herokuapp.com', 'http://metamaps.herokuapp.com', 'https://metamaps.cc'
-  ]
+  # Comma-separated, e.g. "https://metamaps.cc,https://metamaps.devinhoward.ca"
+  config.action_cable.allowed_request_origins =
+    ENV.fetch('ACTION_CABLE_ALLOWED_ORIGINS', 'https://metamaps.cc').split(',').map(&:strip)
 
   # log to stdout
   logger = Logger.new(STDOUT)
